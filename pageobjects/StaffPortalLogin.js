@@ -1,4 +1,8 @@
 const { expect } = require('@playwright/test');
+
+require('dotenv').config();
+
+const BASE_URL = process.env.BASE_URL;
 class StaffPortalLogin{
 
     constructor(context, page){
@@ -10,14 +14,20 @@ class StaffPortalLogin{
     }
 
     async goTo(){
-        await this.page.goto("https://staff-portal.qa.oanstaging.com/en");
+        await this.page.goto(BASE_URL);
     }
 
     async validLogin(username, password){
+        await this.goTo(BASE_URL);
         await this.email.fill(username);
         await this.password.fill(password);
         await this.loginButton.click();
         await expect(this.page).toHaveTitle("Openg2p");
+    }
+
+
+    async clickOnRespectiveModuleOnDashboard(moduleName){
+        await this.page.locator("//div[normalize-space(text())='"+moduleName+"']").click();
     }
 
 }
